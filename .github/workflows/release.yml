@@ -1,27 +1,112 @@
-name: Release ClipVault
+name: Release ClipVault (KDE Plasma, Windows, macOS)
 
 on:
   push:
     tags:
       - "v*"
+  workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-  package-plasmoid:
+  create-release-and-plasmoid:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
-      - name: Package KDE Plasma 6 .plasmoid
-        run: |
-          cd plasmoid
-          zip -r ../ClipVault-Plasma.plasmoid metadata.json contents/
-
-      - name: Publish Release Asset
-        uses: softprops/action-gh-release@v2
+      - uses: actions/setup-python@v5
         with:
-          generate_release_notes: true
-          files: |
-            ClipVault-Plasma.plasmoid
+          python-version: "3.12"
+      - name: Verify Python syntax
+        run: |
+          python3 -m py_compile backend/main.py agent/clipvault_sync.py desktop/clipvault_desktop.py macos/make_icns.py
+      - name: Package ClipVault-Plasma.plasmoid
+        run: |
+          python3 - <<'EOF'
+          import os, zipfile
+          os.makedirs("dist", exist_ok=True)
+          src = "plasmoid"
+          with zipfile.ZipFile("dist/ClipVault-Plasma.plasmoid", "w", zipfile.ZIP_DEFLATED) as zf:
+              for dp, _, fns in os.walk(src):
+                  for f in sorted(fns):
+                      full = os.path.join(dp, f)
+                      zf.write(full, os.path.relpath(full, src))
+          EOF
+      - name: Create GitHub Release & upload ClipVault-Plasma.plasmoid
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/ClipVault-Plasma.plasmoid --clobber
+          else
+            gh release create "$TAG" dist/ClipVault-Plasma.plasmoid \
+              --title "ClipVault ${TAG}" \
+              --generate-notes
+          fi
+
+  build-windows:
+    needs: create-release-and-plasmoid
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Windows dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r windows/requirements-windows.txt
+      - name: Build ClipVault-Windows.exe
+        run: |
+          pyinstaller `
+            --noconfirm `
+            --clean `
+            --onefile `
+            --windowed `
+            --name "ClipVault-Windows" `
+            --hidden-import "pystray._win32" `
+            desktop/clipvault_desktop.py
+      - name: Attach ClipVault-Windows.exe to Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release upload "$env:GITHUB_REF_NAME" dist/ClipVault-Windows.exe --clobber
+
+  build-macos:
+    needs: create-release-and-plasmoid
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install macOS dependencies
+        run: |
+          python3 -m pip install --upgrade pip
+          pip install -r macos/requirements-macos.txt
+      - name: Generate icon & build ClipVault-macOS.dmg
+        run: |
+          python3 macos/make_icns.py
+          iconutil -c icns macos/ClipVault.iconset -o macos/ClipVault.icns
+          pyinstaller \
+            --noconfirm \
+            --clean \
+            --onedir \
+            --windowed \
+            --name "ClipVault" \
+            --icon "macos/ClipVault.icns" \
+            --osx-bundle-identifier "org.clipvault.desktop" \
+            desktop/clipvault_desktop.py
+          mkdir -p dist/dmg-staging
+          cp -R dist/ClipVault.app dist/dmg-staging/
+          ln -s /Applications dist/dmg-staging/Applications
+          hdiutil create \
+            -volname "ClipVault" \
+            -srcfolder dist/dmg-staging \
+            -ov \
+            -format UDZO \
+            dist/ClipVault-macOS.dmg
+      - name: Attach ClipVault-macOS.dmg to Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release upload "$GITHUB_REF_NAME" dist/ClipVault-macOS.dmg --clobber

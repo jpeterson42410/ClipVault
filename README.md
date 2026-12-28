@@ -1,26 +1,37 @@
 # ClipVault
 
-Self-hosted LAN Clipboard & Instant File Drop inbox — AirDrop-style file drops, screenshot paste (`Ctrl+V`), searchable clipboard history, QR code handoff, real-time WebSocket sync, a native **KDE Plasma 6** panel widget, and an optional cross-platform auto-sync script.
+Self-hosted LAN Clipboard & Instant File Drop inbox — AirDrop-style file drops, screenshot paste (`Ctrl+V`), searchable clipboard history, QR code handoff, live WebSocket sync, and native clients for **KDE Plasma 6**, **Windows**, **macOS**, and **Universal Linux**.
+
+## Downloads
+
+Grab the latest pre-built binaries from [Releases](https://github.com/jpeterson42410/ClipVault/releases):
+
+| Platform | Download / Install | Notes |
+| --- | --- | --- |
+| **KDE Plasma 6** | `ClipVault-Plasma.plasmoid` (or `./install-plasmoid.sh`) | Native panel widget with unread badge & 1-click Paste |
+| **Windows 10 / 11** | `ClipVault-Windows.exe` | Native WebView2 app + system tray with 1-click Paste & Send |
+| **macOS** | `ClipVault-macOS.dmg` | Native WKWebView `.app` with menu bar Paste & Send |
+| **Linux (Any DE)** | `./linux/install-linux.sh` | App launcher for GNOME, XFCE, Cinnamon, COSMIC, Hyprland, Sway |
+| **Phones & Tablets** | Open server URL in browser | Installable Web PWA with drag/drop, `Ctrl+V`, and QR handoff |
 
 ## Features
 
-- **Instant File & Screenshot Drops:** Drag and drop files up to 500 MB or press `Ctrl+V` anywhere in the web app to paste screenshots directly.
-- **Real-Time Multi-Device Sync:** WebSocket updates appear instantly across phones, tablets, desktops, and laptops.
-- **1-Click Copy & QR Handoff:** Copy text/links/images with one click or pop up a scannable QR code for instant phone downloads.
+- **Instant File & Screenshot Drops:** Drag and drop files up to 500 MB or press `Ctrl+V` anywhere to paste screenshots directly.
+- **Real-Time Multi-Device Sync:** WebSocket updates appear immediately across phones, tablets, desktops, and laptops.
+- **1-Click Copy & QR Handoff:** Copy text/links/images with one click or display a scannable QR code for instant phone downloads.
 - **Smart Auto-Expiration:** Unpinned clips auto-expire after a configurable retention period (default 7 days); starred/pinned clips stay forever.
-- **LAN-First + Cloudflare Tunnel Ready:** Zero login friction on your local LAN, with automatic password protection whenever accessed through a Cloudflare Tunnel (`CF-Connecting-IP` / `CLIPVAULT_PUBLIC_HOST`).
-- **Native KDE Plasma 6 Widget:** Pure QML panel widget with unread badge, 1-click **Paste & Send**, search/filter pills, and Pin-Open toggle.
-- **Optional Zero-Dependency Auto-Sync Helper:** `agent/clipvault_sync.py` works on Linux (Wayland `wl-clipboard` / X11 `xclip`), macOS, and Windows.
+- **LAN-First + Cloudflare Tunnel Ready:** Zero login friction on your local LAN, with an automatic password login gate whenever accessed through a Cloudflare Tunnel (`CF-Connecting-IP` / `CLIPVAULT_PUBLIC_HOST`).
+- **Optional Zero-Dependency Auto-Sync Helper:** `agent/clipvault_sync.py` mirrors your system clipboard on Linux (Wayland `wl-clipboard` / X11 `xclip`), macOS, and Windows.
 
-## Quick Start (Docker)
+## Quick Start — Server (Docker)
 
 ```bash
 docker compose up -d
 ```
 
-Open `http://localhost:8095` in your browser.
+Open `http://localhost:8095` in your browser, then point your desktop clients/widgets at your server URL.
 
-## Quick Start (Python / systemd)
+## Quick Start — Server (Python / systemd)
 
 ```bash
 python3 -m venv venv
@@ -30,14 +41,6 @@ uvicorn backend.main:app --host 0.0.0.0 --port 8095
 ```
 
 A ready-to-use systemd unit is included in `deploy/clipvault.service`.
-
-## KDE Plasma 6 Widget
-
-```bash
-./install-plasmoid.sh
-```
-
-Right-click your KDE panel → **Add Widgets** → search **ClipVault** → click the gear icon to point it at your server URL.
 
 ## Optional Auto-Sync Helper
 

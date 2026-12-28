@@ -9,3 +9,8 @@ backend/data/
 *.db-wal
 .DS_Store
 *.plasmoid
+dist/
+build/
+*.spec
+macos/ClipVault.iconset/
+macos/ClipVault.icns
