@@ -16,7 +16,8 @@ Grab the latest pre-built binaries from [Releases](https://github.com/jpeterson4
 
 ## Features
 
-- **Instant File & Screenshot Drops:** Drag and drop files up to 1 GB (configurable via `CLIPVAULT_MAX_UPLOAD_MB`) or press `Ctrl+V` anywhere to paste screenshots directly.
+- **Instant File & Screenshot Drops:** Drag and drop files up to **1 GB** on LAN (configurable via `CLIPVAULT_MAX_UPLOAD_MB`) or press `Ctrl+V` anywhere to paste screenshots directly.
+  - **File Size Note (LAN vs. Off-LAN):** Direct LAN uploads support up to **1 GB** by default (or higher via `CLIPVAULT_MAX_UPLOAD_MB`, limited only by server storage). If accessed remotely through **Cloudflare Tunnel (free tier)**, single-file uploads are capped at **100 MB** by Cloudflare; use a private VPN (e.g., Tailscale/WireGuard) for full 1 GB+ off-LAN transfers.
 - **Real-Time Multi-Device Sync:** WebSocket updates appear immediately across phones, tablets, desktops, and laptops.
 - **1-Click Copy & QR Handoff:** Copy text/links/images with one click or display a scannable QR code for instant phone downloads.
 - **Smart Auto-Expiration:** Unpinned clips auto-expire after a configurable retention period (default 7 days); starred/pinned clips stay forever.
