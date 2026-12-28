@@ -28,7 +28,7 @@ DB_PATH = DATA_DIR / "clipvault.db"
 DATA_DIR.mkdir(parents=True, exist_ok=True)
 FILES_DIR.mkdir(parents=True, exist_ok=True)
 
-MAX_UPLOAD_MB = int(os.environ.get("CLIPVAULT_MAX_UPLOAD_MB", "500"))
+MAX_UPLOAD_MB = int(os.environ.get("CLIPVAULT_MAX_UPLOAD_MB", "1024"))
 MAX_UPLOAD_BYTES = MAX_UPLOAD_MB * 1024 * 1024
 SESSION_COOKIE = "cv_session"
 

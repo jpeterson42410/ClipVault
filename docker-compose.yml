@@ -7,7 +7,7 @@ services:
       - "8095:8095"
     environment:
       - CLIPVAULT_DATA_DIR=/data
-      - CLIPVAULT_MAX_UPLOAD_MB=500
+      - CLIPVAULT_MAX_UPLOAD_MB=1024
       # Optional: change default remote password used when accessed via Cloudflare Tunnel
       # - CLIPVAULT_PASSWORD=change-me
       # Optional: force password login on a specific public hostname
