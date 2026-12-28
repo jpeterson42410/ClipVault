@@ -1,0 +1,19 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Jpeterson42410"
+            }
+        ],
+        "Category": "Utilities",
+        "Description": "Self-hosted LAN clipboard & instant file drop inbox for KDE Plasma 6",
+        "Icon": "contents/images/clipvault.svg",
+        "Id": "org.clipvault.plasmoid",
+        "License": "MIT",
+        "Name": "ClipVault",
+        "Version": "1.0.0",
+        "Website": "https://github.com/jpeterson42410/ClipVault"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

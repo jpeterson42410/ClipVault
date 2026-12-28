@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ClipVault</title>
+  <link rel="manifest" href="/static/manifest.webmanifest" />
+  <meta name="theme-color" content="#0d111b" />
+  <link rel="stylesheet" href="/static/app.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">📋</span>
+      <h1>ClipVault</h1>
+      <span id="livePill" class="pill">● Live</span>
+    </div>
+    <div class="top-actions">
+      <input id="searchInput" type="search" placeholder="Search clips, links, filenames..." autocomplete="off" />
+      <input id="deviceName" type="text" class="device-inp" title="This device name" placeholder="Device name" />
+      <button id="clearBtn" class="btn ghost small" title="Clear unpinned clips">🧹 Clear</button>
+      <button id="settingsBtn" class="btn ghost small" title="Settings">⚙</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="drop-panel" id="dropPanel">
+      <div class="composer-col">
+        <textarea id="clipInput" rows="3" placeholder="Paste text, code, a URL, or press Ctrl+V anywhere to paste a screenshot... (Ctrl+Enter to send)"></textarea>
+        <div class="composer-bar">
+          <div class="hint">Drag & drop any file here, or paste a screenshot with Ctrl+V</div>
+          <div class="btns">
+            <label class="btn ghost small file-btn">
+              📎 Drop File
+              <input id="filePicker" type="file" multiple hidden />
+            </label>
+            <button id="pasteSendBtn" class="btn ghost small">📋 Paste</button>
+            <button id="sendBtn" class="btn primary">Send to Vault</button>
+          </div>
+        </div>
+        <div id="uploadBarWrap" class="progress-wrap hidden">
+          <div id="uploadBar" class="progress-bar"></div>
+          <span id="uploadLabel" class="progress-lbl">Uploading...</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="filters" id="filterBar">
+      <button class="chip active" data-filter="all">All</button>
+      <button class="chip" data-filter="pinned">📌 Pinned</button>
+      <button class="chip" data-filter="text">📝 Text</button>
+      <button class="chip" data-filter="link">🔗 Links</button>
+      <button class="chip" data-filter="image">🖼 Images</button>
+      <button class="chip" data-filter="file">📦 Files</button>
+    </section>
+
+    <section class="feed" id="clipsFeed"></section>
+  </main>
+
+  <!-- Full-window Drag Overlay -->
+  <div id="dragOverlay" class="drag-overlay hidden">
+    <div class="drag-box">📦 Drop files or images anywhere to share across your LAN</div>
+  </div>
+
+  <!-- QR Modal -->
+  <div id="qrModal" class="modal hidden">
+    <div class="modal-card narrow">
+      <div class="modal-head">
+        <h2 id="qrTitle">Scan on Phone</h2>
+        <button id="closeQrBtn" class="btn ghost small">✕</button>
+      </div>
+      <div class="qr-wrap"><img id="qrImg" alt="QR code" /></div>
+      <p class="hint" style="text-align:center">Scan with your phone camera to grab this clip or file immediately.</p>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settingsModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>⚙ ClipVault Settings</h2>
+        <button id="closeSettingsBtn" class="btn ghost small">✕</button>
+      </div>
+      <label class="field-lbl">Auto-expire unpinned clips after (days, 0 = never)</label>
+      <input id="setRetention" type="number" min="0" max="365" value="7" />
+      <label class="field-lbl">Remote Access Password (used only over Cloudflare Tunnel / public domain)</label>
+      <input id="setPassword" type="password" placeholder="Leave blank to keep current password" />
+      <div class="modal-foot">
+        <span id="settingsMsg" class="hint"></span>
+        <button id="saveSettingsBtn" class="btn primary">Save Settings</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

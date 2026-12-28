@@ -1,0 +1,27 @@
+name: Release ClipVault
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  package-plasmoid:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Package KDE Plasma 6 .plasmoid
+        run: |
+          cd plasmoid
+          zip -r ../ClipVault-Plasma.plasmoid metadata.json contents/
+
+      - name: Publish Release Asset
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            ClipVault-Plasma.plasmoid
