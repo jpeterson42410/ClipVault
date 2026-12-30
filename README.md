@@ -4,6 +4,17 @@ Self-hosted LAN Clipboard & Instant File Drop inbox — AirDrop-style file drops
 
 ## Downloads
 
+### Fedora Linux (COPR — Recommended)
+
+Install the KDE Plasma 6 widget, desktop launcher (`clipvault-desktop`), and optional clipboard sync CLI (`clipvault-sync`) directly via DNF:
+
+```bash
+sudo dnf copr enable valhallatechrecovery/vtr-plasma-tools
+sudo dnf install clipvault
+```
+
+### Other Platforms & Releases
+
 Grab the latest pre-built binaries from [Releases](https://github.com/jpeterson42410/ClipVault/releases):
 
 | Platform | Download / Install | Notes |
