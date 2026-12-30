@@ -12,5 +12,6 @@ backend/data/
 dist/
 build/
 *.spec
+!clipvault.spec
 macos/ClipVault.iconset/
 macos/ClipVault.icns
